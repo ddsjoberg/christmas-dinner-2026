@@ -292,3 +292,4 @@ button.chip { cursor: pointer; text-decoration: underline; text-underline-offset
 .oven-day { margin-top: 0.6rem; }
 .oven-day-name { font-weight: 700; margin-bottom: 0.15rem; }
 .oven-top .oven-table td:first-child { width: 10.5rem; }
+.tag-stuffing { background: #f6e7d8; color: #7a4210; }
