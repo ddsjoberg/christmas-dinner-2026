@@ -36,7 +36,7 @@ const SCHEDULE = [
       { time: "9:15 AM", tag: "out", text: "Leave for HomeGoods (9:30), then Laila's birthday party at Cal-Star Gymnastics (11:00 – 12:30)." },
       { time: "12:45 PM", tag: "brisket", oven: "300°F", text: "Home. Heat the oven to 300°F. Cut the brisket into 4 pieces, season and flour them, sear every piece, cook the onions, then stack and assemble both pans. About 1 hour." },
       { time: "≈ 1:45 PM", tag: "brisket", oven: "300°F", key: true, text: "Brisket into the 300°F oven on two racks, covered tightly. Swap the pans halfway." },
-      { time: "2:00 PM", tag: "red-cabbage", text: "Red cabbage on the stovetop: cook the onions and speck, wilt in the cabbage, then simmer covered 30 to 40 minutes." },
+      { time: "2:00 PM", tag: "red-cabbage", text: "Red cabbage on the stovetop: cook the onions and speck, wilt in the cabbage, then simmer covered 25 to 35 minutes." },
       { time: "2:00 PM", tag: "japanese-cheesecake", text: "Set the cream cheese, eggs and cream out on the counter to warm up for 30 minutes." },
       { time: "2:30 PM", tag: "japanese-cheesecake", text: "Grease the rice cooker pot, make the batter and meringue, fold together and pour into the pot. About 30 minutes." },
       { time: "3:00 PM", tag: "japanese-cheesecake", key: true, text: "Cheesecake into the rice cooker on Cake (or Brown Rice), about 80 to 90 minutes. Start checking at 4:20 PM." },
