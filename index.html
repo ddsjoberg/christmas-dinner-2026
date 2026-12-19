@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Dinner 2026</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="dinner-title">Christmas Dinner</h1>
+    <button id="wake-toggle" class="wake" type="button" aria-pressed="false">
+      <span class="wake-dot" aria-hidden="true"></span>
+      <span id="wake-label">Screen: normal</span>
+    </button>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Recipes"></nav>
+
+  <main id="panels"></main>
+
+  <script src="recipes.js"></script>
+  <script src="schedule.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
