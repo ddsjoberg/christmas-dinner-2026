@@ -65,7 +65,7 @@ const SCHEDULE = [
       ["3:00 – 3:45 PM", "300°F · brisket, reheat"],
     ],
     items: [
-      { time: "11:00 AM", tag: "kale-salad", key: true, text: "Make the dressing, massage it into the kale with the cranberries, cover and refrigerate. Toast the pecans and slice the onions." },
+      { time: "11:00 AM", tag: "kale-salad", key: true, text: "Make the dressing, massage it into the kale with the cranberries, cover and refrigerate. Toast the pumpkin seeds and slice the onions." },
       { time: "12:15 PM", tag: "turkey", text: "Remove the neck and giblets and pat the turkey dry. Mix the rub, shake 1 Tbsp flour in the oven bag and set it in a roasting pan with the sliced celery and onion." },
       { time: "12:30 PM", tag: "turkey", oven: "350°F", text: "Move a rack to the lowest position and heat the oven to 350°F. Oil and season the turkey, tie the legs and tuck the wings." },
       { time: "1:00 PM", tag: "turkey", oven: "350°F", key: true, text: "Turkey into the bag, tie it, cut six ½-inch slits, and into the oven for 1½ to 2 hours. No basting." },
@@ -81,7 +81,7 @@ const SCHEDULE = [
       { time: "3:15 PM", tag: "turkey", text: "Cut the bag open, move the turkey to a board and tent with foil. Pour the juices into a measuring cup, skim the fat, and make the gravy (about 15 minutes)." },
       { time: "3:20 PM", tag: "red-cabbage", text: "Red cabbage back in the pot, covered, over low heat, stirring now and then, 20 to 30 minutes. Add a splash of water if it looks dry." },
       { time: "3:30 PM", tag: "charcuterie", text: "Set out the charcuterie plate." },
-      { time: "3:45 PM", tag: "kale-salad", text: "Drain the pickled persimmons and toss them into the kale with the onions and pecans." },
+      { time: "3:45 PM", tag: "kale-salad", text: "Drain the pickled persimmons and toss them into the kale with the onions and pumpkin seeds." },
       { time: "3:45 PM", tag: "brisket", text: "Check the brisket is hot in the middle; give it longer if not. Carve the turkey." },
       { time: "4:00 PM", tag: "all", key: true, text: "Dinner! Sprinkle the brisket with parsley, pull the cinnamon sticks out of the cabbage, top the potatoes with butter and parsley, and serve." },
       { time: "4:30 PM", tag: "japanese-cheesecake", text: "Take the cheesecake out of the fridge so it's ready 30 minutes later." },
