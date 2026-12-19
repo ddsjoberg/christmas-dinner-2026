@@ -226,10 +226,6 @@
             save(); rerender();
           } }, "Reset")),
         day.note ? el("p", { class: "meta" }, day.note) : null,
-        el("div", { class: "oven-box" },
-          el("div", { class: "oven-title" }, "Oven at a glance"),
-          el("table", { class: "oven-table" },
-            el("tbody", {}, day.oven.map(([t, what]) => el("tr", {}, el("td", {}, t), el("td", {}, what)))))),
         items,
         day.backup ? el("p", { class: "meta backup" }, "Backup plan: " + day.backup) : null);
     });
@@ -237,6 +233,12 @@
     return el("section", { class: "panel", id: "panel-schedule", role: "tabpanel", "aria-labelledby": "tab-schedule" },
       el("div", { class: "recipe-head" }, el("h2", {}, "Schedule"),
         el("p", { class: "meta" }, "Tap a step to mark it done. Tap a dish name to open its recipe.")),
+      el("div", { class: "oven-box oven-top" },
+        el("div", { class: "oven-title" }, "Oven at a glance"),
+        SCHEDULE.map((day) => el("div", { class: "oven-day" },
+          el("div", { class: "oven-day-name" }, day.day),
+          el("table", { class: "oven-table" },
+            el("tbody", {}, day.oven.map(([t, what]) => el("tr", {}, el("td", {}, t), el("td", {}, what)))))))),
       days);
   }
 

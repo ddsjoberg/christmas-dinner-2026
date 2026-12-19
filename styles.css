@@ -288,3 +288,7 @@ button.chip { cursor: pointer; text-decoration: underline; text-underline-offset
 .tag-kale-salad { background: #dff3e4; color: #1e5e33; }
 .tag-out { background: #e8e8ec; color: #45454f; }
 .tag-home { background: #e8e8ec; color: #45454f; }
+.oven-top { margin: 0 0 1.25rem; padding: 0.85rem 1.1rem; border: 1px solid #f3d9b5; }
+.oven-day { margin-top: 0.6rem; }
+.oven-day-name { font-weight: 700; margin-bottom: 0.15rem; }
+.oven-top .oven-table td:first-child { width: 10.5rem; }
