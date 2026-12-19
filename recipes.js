@@ -157,7 +157,7 @@ const RECIPES = [
       { id: "orange-zest", amount: "4 tsp", item: "finely grated orange zest (about 1 to 2 oranges)" },
       { id: "caraway", amount: "1 tsp", item: "caraway seeds" },
       { id: "cinnamon-sticks", amount: "2", item: "cinnamon sticks (3-inch)" },
-      { id: "juniper", amount: "10", item: "juniper berries" },
+      { id: "juniper", amount: "10", item: "juniper berries (or 1–2 Tbsp gin, or 1 bay leaf + a small pinch of dried rosemary; see tips)" },
       { id: "salt-pepper", amount: "to taste", item: "fine sea salt and black pepper" },
     ],
     steps: [
@@ -174,7 +174,8 @@ const RECIPES = [
       "Fish out the cinnamon sticks (and any juniper berries you spot), check the seasoning and serve warm.",
     ],
     tips: [
-      "Juniper berries are in the spice aisle. Speck is a smoked Italian ham; thick-cut bacon works just as well.",
+      "Juniper berries are in the spice aisle. If you can't find them, add 1–2 Tbsp gin (juniper is its main flavor) with the wine and vinegar and let it simmer off. No gin? Use 1 bay leaf and a small pinch of dried rosemary instead (take the bay leaf out before serving). You can also just leave the juniper out; the speck, apples and vinegar carry the dish.",
+      "Speck is a smoked Italian ham; thick-cut bacon works just as well.",
       "Reheats entirely on the stovetop, so it never competes with the turkey or brisket for the oven.",
     ],
   },
