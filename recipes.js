@@ -257,7 +257,7 @@ const RECIPES = [
       { id: "butter", amount: "1 stick", item: "salted butter (8 Tbsp), plus more for the dishes" },
       { id: "leeks", amount: "6 cups", item: "sliced leeks (2 large or 4 smaller), well rinsed" },
       { id: "yellow-onion", amount: "1 large", item: "yellow onion, diced (about 2 cups; in place of the 4 celery ribs)" },
-      { id: "thyme", amount: "2 Tbsp", item: "fresh thyme leaves" },
+      { id: "thyme-dried", amount: "2 tsp", item: "dried thyme, for the leeks and onion (in place of 2 Tbsp fresh)" },
       { id: "broth", amount: "4 cups", item: "chicken (or vegetable) broth" },
       { id: "eggs", amount: "4", item: "large eggs" },
     ],
