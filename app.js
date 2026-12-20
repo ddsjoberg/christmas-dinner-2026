@@ -104,6 +104,7 @@
   function renderRecipe(r) {
     const ingList = el("ul", { class: "ingredients" },
       r.ingredients.map((ing) => {
+        if (ing.section) return el("li", { class: "ing-section", role: "presentation" }, ing.section);
         const k = key(r.id, ing.id);
         const cb = el("input", { type: "checkbox", id: "cb-" + k });
         cb.checked = !!state.checked[k];
@@ -155,9 +156,9 @@
       el("div", { class: "card" },
         el("div", { class: "card-head" }, el("h3", {}, "Ingredients"),
           el("div", {},
-            resetBtn("Add all to list", () => { r.ingredients.forEach((ing) => addShopping(r, ing)); refreshShopping(); }),
+            resetBtn("Add all to list", () => { r.ingredients.forEach((ing) => { if (!ing.section) addShopping(r, ing); }); refreshShopping(); }),
             resetBtn("Uncheck all", () => {
-              r.ingredients.forEach((ing) => delete state.checked[key(r.id, ing.id)]);
+              r.ingredients.forEach((ing) => { if (!ing.section) delete state.checked[key(r.id, ing.id)]; });
               save(); rerender();
             }))),
         ingList),
