@@ -279,7 +279,7 @@ button.chip { cursor: pointer; text-decoration: underline; text-underline-offset
 }
 
 @media print {
-  .topbar, .tabs, .add-shop, .link-btn, .shop-actions, .remove { display: none !important; }
+  .topbar, .tabs, .day-jump, .add-shop, .link-btn, .shop-actions, .remove { display: none !important; }
 }
 .tag-red-cabbage { background: #f1e1f0; color: #7a1f6f; }
 .tag-mashed-potatoes { background: #e3eefa; color: #1d4f8a; }
@@ -289,6 +289,10 @@ button.chip { cursor: pointer; text-decoration: underline; text-underline-offset
 .tag-kale-salad { background: #dff3e4; color: #1e5e33; }
 .tag-out { background: #e8e8ec; color: #45454f; }
 .tag-home { background: #e8e8ec; color: #45454f; }
+.day-jump { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0 0 1rem; }
+.day-jump-btn { padding: 0.45rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--accent); font-weight: 600; cursor: pointer; }
+.day-jump-btn:hover { border-color: var(--accent); }
+.card.day { scroll-margin-top: 4.5rem; }
 .oven-top { margin: 0 0 1.25rem; padding: 0.85rem 1.1rem; border: 1px solid #f3d9b5; }
 .oven-day { margin-top: 0.6rem; }
 .oven-day-name { font-weight: 700; margin-bottom: 0.15rem; }

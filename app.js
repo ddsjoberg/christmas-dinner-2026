@@ -218,7 +218,7 @@
           return li;
         }));
 
-      return el("div", { class: "card day" },
+      return el("div", { class: "card day", id: "day-" + day.id },
         el("div", { class: "card-head" },
           el("h3", {}, day.day, el("span", { class: "muted" }, " · " + day.subtitle)),
           el("button", { class: "link-btn", type: "button", onclick: () => {
@@ -233,6 +233,10 @@
     return el("section", { class: "panel", id: "panel-schedule", role: "tabpanel", "aria-labelledby": "tab-schedule" },
       el("div", { class: "recipe-head" }, el("h2", {}, "Schedule"),
         el("p", { class: "meta" }, "Tap a step to mark it done. Tap a dish name to open its recipe.")),
+      el("nav", { class: "day-jump", "aria-label": "Jump to a day" },
+        SCHEDULE.map((day) => el("button", { class: "day-jump-btn", type: "button",
+          onclick: () => document.getElementById("day-" + day.id).scrollIntoView({ behavior: "smooth", block: "start" }) },
+          day.day + " ↓"))),
       el("div", { class: "oven-box oven-top" },
         el("div", { class: "oven-title" }, "Oven at a glance"),
         SCHEDULE.map((day) => el("div", { class: "oven-day" },
