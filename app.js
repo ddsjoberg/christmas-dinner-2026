@@ -48,8 +48,24 @@
     );
   }
 
-  function selectTab(id) {
+  // Each tab switch is a browser history entry (#tab-id), and each entry remembers
+  // its scroll position, so Back/Forward return to the same spot on the page.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  function rememberScroll() {
+    if (state.tab) history.replaceState({ tab: state.tab, scroll: window.scrollY }, "", "#" + state.tab);
+  }
+
+  // how: "push" (a new history entry, the default), "replace" (swap the current entry)
+  // or "none" (Back/Forward or a redraw). scroll: where to put the page afterwards.
+  function selectTab(id, { how = "push", scroll = 0 } = {}) {
     if (!tabIds.includes(id)) id = tabIds[0];
+    if (how === "push" && id !== state.tab) {
+      rememberScroll();
+      history.pushState({ tab: id, scroll: 0 }, "", "#" + id);
+    } else if (how === "replace") {
+      history.replaceState({ tab: id, scroll: 0 }, "", "#" + id);
+    }
     state.tab = id;
     save();
     for (const t of tabIds) {
@@ -57,8 +73,22 @@
       $("#panel-" + t).hidden = t !== id;
     }
     $("#tab-" + id).scrollIntoView({ block: "nearest", inline: "nearest" });
-    window.scrollTo({ top: 0 });
+    window.scrollTo(0, scroll);
   }
+
+  window.addEventListener("popstate", (e) => {
+    const id = (e.state && e.state.tab) || location.hash.slice(1);
+    selectTab(id, { how: "none", scroll: (e.state && e.state.scroll) || 0 });
+  });
+  // Save the spot shortly after scrolling stops (so Forward can return to it too),
+  // and when the page is left or reloaded.
+  let scrollTimer = null;
+  window.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(rememberScroll, 250);
+  }, { passive: true });
+  window.addEventListener("pagehide", rememberScroll);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) rememberScroll(); });
 
   // Left/right arrow keys switch tabs (ignored while typing).
   document.addEventListener("keydown", (e) => {
@@ -66,7 +96,7 @@
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     const i = tabIds.indexOf(state.tab);
     const next = (i + (e.key === "ArrowRight" ? 1 : -1) + tabIds.length) % tabIds.length;
-    selectTab(tabIds[next]);
+    selectTab(tabIds[next], { how: "replace" });
     $("#tab-" + tabIds[next]).focus();
   });
 
@@ -326,9 +356,19 @@
     renderTabs();
     panelsEl.replaceChildren(renderOverview(), renderSchedule(), ...RECIPES.map(renderRecipe));
     refreshShopping();
-    selectTab(state.tab || tabIds[0]);
+    selectTab(state.tab || tabIds[0], { how: "none", scroll: window.scrollY });
   }
   rerender();
+
+  // On load: a #tab in the address wins (a link, Back into the site, or a reload);
+  // otherwise open the last tab used. Restore the scroll position saved with this entry.
+  (function openFromAddress() {
+    const fromHash = location.hash.slice(1);
+    const id = tabIds.includes(fromHash) ? fromHash : state.tab || tabIds[0];
+    const saved = history.state && history.state.tab === id ? history.state.scroll || 0 : 0;
+    selectTab(id, { how: "none", scroll: saved });
+    history.replaceState({ tab: id, scroll: saved }, "", "#" + id);
+  })();
 
   // ---------- Keep screen awake ----------
   const wakeBtn = $("#wake-toggle");
