@@ -57,7 +57,7 @@ const RECIPES = [
       "Let the pans cool on the counter for about 1 hour, then cover and refrigerate overnight. It keeps up to 3 days.",
       { section: "Serving day: reheat" },
       "Take the pans out of the fridge about an hour before reheating and lift off the hardened fat.",
-      "Reheat the covered pans at 300°F (150°C) until the center of the pan reads 165°F, 45 to 60 minutes. If the sauce has thickened too much, add a splash of water or broth.",
+      "Reheat the covered pans at 300 to 350°F (150 to 175°C) until the center of the pan reads 165°F: 45 to 60 minutes at 300°F, or 35 to 45 minutes at 350°F. If the sauce has thickened too much, add a splash of water or broth.",
       "Sprinkle with parsley and serve the brisket with its onions, carrots and sauce.",
     ],
     tips: [

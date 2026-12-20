@@ -150,7 +150,7 @@
   function tagLabel(tag) {
     const r = recipeById(tag);
     if (r) return r.title;
-    return { charcuterie: "Charcuterie", out: "Away from home", home: "At home", all: "Everyone" }[tag] || tag;
+    return { charcuterie: "Charcuterie", rolls: "Rolls", out: "Away from home", home: "At home", all: "Everyone" }[tag] || tag;
   }
   function tagChip(tag) {
     const r = recipeById(tag);
